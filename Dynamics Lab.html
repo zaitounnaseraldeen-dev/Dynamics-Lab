@@ -1,0 +1,3766 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مخبر الديناميك | Dynamics Lab</title>
+
+<style>
+:root{
+    --bg:#08050f;
+    --bg2:#10081d;
+    --panel:rgba(24,13,39,.78);
+    --panel2:rgba(31,17,50,.9);
+    --purple:#9b5cff;
+    --purple2:#c084fc;
+    --purple3:#6d28d9;
+    --text:#f7f2ff;
+    --muted:#b9a9c9;
+    --line:rgba(177,110,255,.2);
+    --green:#65e6a5;
+    --orange:#ffbd69;
+    --red:#ff7373;
+    --blue:#72b8ff;
+    --shadow:0 20px 60px rgba(0,0,0,.35);
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 15% 10%,rgba(139,63,255,.18),transparent 28%),
+        radial-gradient(circle at 85% 20%,rgba(101,47,181,.15),transparent 30%),
+        linear-gradient(135deg,#07040c,#0e0718 50%,#08050f);
+    color:var(--text);
+    font-family:
+        "Tajawal",
+        "Segoe UI",
+        Tahoma,
+        Arial,
+        sans-serif;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.08;
+    background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+    background-size:45px 45px;
+    mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+
+button,
+input,
+select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.container{
+    width:min(1250px,92%);
+    margin:auto;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:100;
+    backdrop-filter:blur(20px);
+    background:rgba(8,5,15,.78);
+    border-bottom:1px solid var(--line);
+}
+
+.nav-inner{
+    min-height:74px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+.brand-symbol{
+    width:43px;
+    height:43px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    font-size:24px;
+    background:linear-gradient(135deg,#8b42ff,#4c1d95);
+    box-shadow:0 0 30px rgba(155,92,255,.35);
+}
+
+.brand small{
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:2px;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    overflow:auto;
+}
+
+.nav-links button{
+    border:0;
+    color:var(--muted);
+    background:transparent;
+    padding:10px 14px;
+    border-radius:11px;
+    transition:.2s;
+    white-space:nowrap;
+}
+
+.nav-links button:hover,
+.nav-links button.active{
+    color:#fff;
+    background:rgba(155,92,255,.13);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    padding:90px 0 55px;
+    position:relative;
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid rgba(192,132,252,.28);
+    background:rgba(155,92,255,.09);
+    color:var(--purple2);
+    padding:8px 13px;
+    border-radius:999px;
+    font-size:13px;
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-size:clamp(42px,7vw,78px);
+    line-height:1.02;
+    letter-spacing:-2px;
+    margin-bottom:22px;
+}
+
+.gradient-text{
+    background:linear-gradient(90deg,#fff,#c084fc,#8b5cf6);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    max-width:760px;
+    color:var(--muted);
+    font-size:18px;
+    line-height:2;
+}
+
+.hero-equation{
+    margin-top:28px;
+    width:max-content;
+    max-width:100%;
+    padding:17px 24px;
+    border:1px solid var(--line);
+    background:rgba(17,9,28,.72);
+    border-radius:17px;
+    font-size:24px;
+    box-shadow:var(--shadow);
+}
+
+.hero-equation span{
+    color:var(--purple2);
+}
+
+/* =========================
+   INTRO
+========================= */
+
+.section{
+    padding:55px 0;
+}
+
+.section-title{
+    margin-bottom:28px;
+}
+
+.section-title .eyebrow{
+    color:var(--purple2);
+    font-size:13px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.section-title h2{
+    font-size:32px;
+    margin-bottom:9px;
+}
+
+.section-title p{
+    color:var(--muted);
+    line-height:1.9;
+}
+
+.explain-grid{
+    display:grid;
+    grid-template-columns:1.35fr .65fr;
+    gap:20px;
+}
+
+.glass{
+    background:linear-gradient(
+        145deg,
+        rgba(29,15,47,.84),
+        rgba(13,8,22,.84)
+    );
+    border:1px solid var(--line);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+}
+
+.explain-card{
+    padding:30px;
+}
+
+.explain-card h3{
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.explain-card p{
+    color:#d2c6dd;
+    line-height:2;
+}
+
+.simple-rule{
+    display:grid;
+    gap:13px;
+}
+
+.rule{
+    padding:17px;
+    border-radius:16px;
+    border:1px solid var(--line);
+    background:rgba(155,92,255,.055);
+}
+
+.rule strong{
+    display:block;
+    margin-bottom:5px;
+}
+
+.rule span{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.8;
+}
+
+.concept-cards{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+}
+
+.concept{
+    padding:23px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.025);
+}
+
+.concept .icon{
+    font-size:27px;
+    margin-bottom:12px;
+}
+
+.concept h3{
+    margin-bottom:7px;
+}
+
+.concept p{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.8;
+}
+
+/* =========================
+   LAB TABS
+========================= */
+
+.lab-section{
+    padding-top:70px;
+}
+
+.lab-tabs{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.lab-tab{
+    padding:19px;
+    border:1px solid var(--line);
+    background:rgba(20,10,33,.72);
+    color:var(--muted);
+    border-radius:18px;
+    text-align:right;
+    transition:.25s;
+}
+
+.lab-tab strong{
+    display:block;
+    color:var(--text);
+    font-size:16px;
+    margin-bottom:4px;
+}
+
+.lab-tab span{
+    font-size:12px;
+}
+
+.lab-tab.active{
+    border-color:rgba(192,132,252,.5);
+    background:linear-gradient(
+        135deg,
+        rgba(139,92,246,.23),
+        rgba(42,19,67,.7)
+    );
+    box-shadow:0 0 30px rgba(139,92,246,.12);
+}
+
+.lab{
+    display:none;
+}
+
+.lab.active{
+    display:block;
+}
+
+/* =========================
+   LAB HEADER
+========================= */
+
+.lab-header{
+    display:flex;
+    justify-content:space-between;
+    gap:25px;
+    align-items:end;
+    margin-bottom:25px;
+}
+
+.lab-header h2{
+    font-size:34px;
+    margin-bottom:8px;
+}
+
+.lab-header p{
+    color:var(--muted);
+    line-height:1.8;
+    max-width:750px;
+}
+
+.lab-number{
+    font-size:70px;
+    font-weight:900;
+    color:rgba(155,92,255,.1);
+    line-height:1;
+}
+
+/* =========================
+   COMMON LAB LAYOUT
+========================= */
+
+.lab-layout{
+    display:grid;
+    grid-template-columns:330px 1fr;
+    gap:18px;
+}
+
+.controls{
+    padding:22px;
+}
+
+.controls h3{
+    margin-bottom:18px;
+}
+
+.control-group{
+    margin-bottom:17px;
+}
+
+.control-group label{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#ddd1e7;
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+.control-group label span{
+    color:var(--purple2);
+}
+
+input[type="number"],
+select{
+    width:100%;
+    border:1px solid rgba(190,140,255,.18);
+    background:#10091a;
+    color:white;
+    border-radius:12px;
+    padding:11px 12px;
+    outline:none;
+}
+
+input[type="number"]:focus,
+select:focus{
+    border-color:rgba(192,132,252,.65);
+    box-shadow:0 0 0 3px rgba(155,92,255,.08);
+}
+
+input[type="range"]{
+    width:100%;
+    accent-color:var(--purple);
+}
+
+.btn{
+    border:0;
+    border-radius:13px;
+    padding:12px 16px;
+    color:white;
+    font-weight:800;
+    transition:.2s;
+}
+
+.btn-primary{
+    width:100%;
+    background:linear-gradient(135deg,#8b5cf6,#6d28d9);
+    box-shadow:0 10px 30px rgba(109,40,217,.22);
+}
+
+.btn-primary:hover{
+    transform:translateY(-2px);
+}
+
+.btn-secondary{
+    background:rgba(255,255,255,.06);
+    border:1px solid var(--line);
+}
+
+.btn-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+}
+
+.result-box{
+    margin-top:18px;
+    padding:17px;
+    border-radius:15px;
+    border:1px solid rgba(101,230,165,.16);
+    background:rgba(101,230,165,.04);
+}
+
+.result-box small{
+    color:var(--muted);
+}
+
+.result-box strong{
+    display:block;
+    font-size:23px;
+    margin-top:5px;
+    color:var(--green);
+}
+
+.formula{
+    margin-top:13px;
+    padding:12px;
+    border-radius:11px;
+    background:rgba(255,255,255,.035);
+    color:#d7c8e4;
+    font-family:Georgia,serif;
+    text-align:center;
+    direction:ltr;
+}
+
+.sim-panel{
+    min-width:0;
+    overflow:hidden;
+}
+
+.canvas-wrap{
+    position:relative;
+    overflow:hidden;
+    min-height:420px;
+    border-radius:24px;
+    border:1px solid var(--line);
+    background:
+        radial-gradient(circle at 50% 50%,rgba(117,48,199,.13),transparent 45%),
+        #0b0612;
+}
+
+canvas{
+    display:block;
+    width:100%;
+    height:auto;
+}
+
+.sim-toolbar{
+    padding:13px;
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    border-top:1px solid var(--line);
+    background:rgba(12,7,20,.72);
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-top:13px;
+}
+
+.stat{
+    padding:16px;
+    border-radius:16px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.025);
+}
+
+.stat small{
+    color:var(--muted);
+    display:block;
+    margin-bottom:5px;
+}
+
+.stat strong{
+    font-size:20px;
+}
+
+/* =========================
+   GRAPHS
+========================= */
+
+.graph-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-top:16px;
+}
+
+.graph-card{
+    padding:14px;
+}
+
+.graph-card h4{
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.graph-card canvas{
+    width:100%;
+    height:180px;
+    border-radius:12px;
+    background:#0a0610;
+}
+
+/* =========================
+   LEARNING BOX
+========================= */
+
+.learning{
+    margin-top:20px;
+    padding:25px;
+}
+
+.learning h3{
+    margin-bottom:10px;
+}
+
+.learning p{
+    color:var(--muted);
+    line-height:2;
+}
+
+.formula-large{
+    margin:20px 0;
+    padding:20px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:rgba(155,92,255,.055);
+    text-align:center;
+    font-size:27px;
+    direction:ltr;
+}
+
+.steps{
+    display:grid;
+    gap:9px;
+    margin-top:15px;
+}
+
+.step{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+}
+
+.step b{
+    min-width:27px;
+    height:27px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:rgba(155,92,255,.18);
+    color:var(--purple2);
+    font-size:12px;
+}
+
+.step span{
+    color:#d0c3da;
+    line-height:1.8;
+}
+
+/* =========================
+   MOTION LAB
+========================= */
+
+.motion-object{
+    position:absolute;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.scrub{
+    padding:13px 16px;
+    border-top:1px solid var(--line);
+    background:rgba(8,4,14,.8);
+}
+
+.scrub label{
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:5px;
+}
+
+/* =========================
+   FORCE LAB
+========================= */
+
+.force-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-top:15px;
+}
+
+.force-card{
+    padding:18px;
+    border:1px solid var(--line);
+    border-radius:17px;
+    background:rgba(255,255,255,.025);
+}
+
+.force-card h4{
+    margin-bottom:10px;
+}
+
+.force-card .value{
+    color:var(--purple2);
+    font-size:23px;
+    font-weight:900;
+}
+
+.direction{
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* =========================
+   ROTATION LAB
+========================= */
+
+.rotation-controls{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+
+.torque-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:17px;
+}
+
+.torque-table th,
+.torque-table td{
+    padding:11px 8px;
+    text-align:right;
+    border-bottom:1px solid rgba(255,255,255,.07);
+    font-size:13px;
+}
+
+.torque-table th{
+    color:var(--muted);
+    font-weight:600;
+}
+
+.add-force{
+    margin-top:12px;
+}
+
+.torque-status{
+    margin-top:15px;
+    padding:15px;
+    border-radius:14px;
+    background:rgba(255,255,255,.035);
+    border:1px solid var(--line);
+}
+
+.torque-status strong{
+    display:block;
+    margin-bottom:5px;
+}
+
+/* =========================
+   NEWTON CARDS
+========================= */
+
+.laws{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.law{
+    padding:24px;
+    position:relative;
+    overflow:hidden;
+}
+
+.law-number{
+    position:absolute;
+    left:18px;
+    top:10px;
+    font-size:60px;
+    font-weight:900;
+    color:rgba(155,92,255,.07);
+}
+
+.law h3{
+    position:relative;
+    margin-bottom:10px;
+}
+
+.law p{
+    position:relative;
+    color:var(--muted);
+    line-height:1.9;
+    font-size:14px;
+}
+
+/* =========================
+   QUIZ
+========================= */
+
+.quiz{
+    padding:28px;
+}
+
+.quiz-question{
+    font-size:19px;
+    line-height:1.9;
+    margin-bottom:18px;
+}
+
+.quiz-options{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+
+.quiz-option{
+    padding:14px;
+    text-align:right;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.025);
+    color:white;
+    border-radius:13px;
+}
+
+.quiz-option:hover{
+    background:rgba(155,92,255,.12);
+}
+
+.quiz-result{
+    margin-top:15px;
+    color:var(--muted);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    margin-top:70px;
+    padding:40px 0;
+    border-top:1px solid var(--line);
+    text-align:center;
+    color:var(--muted);
+}
+
+.footer-brand{
+    font-size:20px;
+    font-weight:900;
+    color:white;
+    margin-bottom:8px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1000px){
+    .lab-layout{
+        grid-template-columns:1fr;
+    }
+
+    .explain-grid{
+        grid-template-columns:1fr;
+    }
+
+    .concept-cards,
+    .laws{
+        grid-template-columns:1fr;
+    }
+
+    .graph-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px){
+    .nav-inner{
+        flex-direction:column;
+        padding:12px 0;
+        align-items:stretch;
+    }
+
+    .nav-links{
+        justify-content:flex-start;
+    }
+
+    .hero{
+        padding-top:55px;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .lab-tabs{
+        grid-template-columns:1fr;
+    }
+
+    .lab-header{
+        align-items:flex-start;
+    }
+
+    .lab-number{
+        display:none;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .force-grid,
+    .rotation-controls,
+    .quiz-options{
+        grid-template-columns:1fr;
+    }
+
+    .canvas-wrap{
+        min-height:300px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<header class="navbar">
+    <div class="container nav-inner">
+
+        <div class="brand">
+            <div class="brand-symbol">Σ</div>
+            <div>
+                مخبر الديناميك
+                <small>تعلّم • جرّب • افهم</small>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <button onclick="scrollToSection('intro')">ما هو الديناميك؟</button>
+            <button class="active" onclick="openLab('motion')">مختبر الحركة</button>
+            <button onclick="openLab('forces')">مختبر القوى</button>
+            <button onclick="openLab('rotation')">مختبر الدوران</button>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<main>
+
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="badge">
+            ⚙️ Engineering Dynamics
+        </div>
+
+        <h1>
+            افهم لماذا يتحرك الجسم،
+            <span class="gradient-text">وليس فقط كيف.</span>
+        </h1>
+
+        <p>
+            مخبر الديناميك هو مساحة تفاعلية عربية لفهم الحركة والقوى
+            والدوران من خلال التجربة والمحاكاة والحساب، بدل حفظ القوانين
+            بدون فهم معناها الهندسي.
+        </p>
+
+        <div class="hero-equation">
+            <span>الحركة</span>
+            +
+            <span>القوى</span>
+            +
+            <span>الدوران</span>
+            =
+            فهم الديناميك
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =====================================================
+     WHAT IS DYNAMICS
+===================================================== -->
+
+<section class="section" id="intro">
+    <div class="container">
+
+        <div class="section-title">
+            <div class="eyebrow">قبل أن نبدأ</div>
+            <h2>ما هو الديناميك؟</h2>
+            <p>
+                إذا كنت لا تتذكر أي شيء من الميكانيكا، لا مشكلة.
+                نبدأ من الصفر.
+            </p>
+        </div>
+
+        <div class="explain-grid">
+
+            <div class="glass explain-card">
+                <h3>⚙️ الديناميك ببساطة</h3>
+
+                <p>
+                    الديناميك هو فرع من فروع الميكانيكا الهندسية يهتم بدراسة
+                    حركة الأجسام والعوامل التي تسبب هذه الحركة أو تغيّرها.
+                </p>
+
+                <p style="margin-top:15px">
+                    يعني أننا لا نسأل فقط:
+                    <strong>كيف يتحرك الجسم؟</strong>
+                    بل نسأل أيضاً:
+                    <strong>لماذا تغيرت حركته؟</strong>
+                </p>
+
+                <div class="formula-large">
+                    ΣF = ma
+                </div>
+
+                <p>
+                    هذه واحدة من أهم العلاقات في الديناميك.
+                    عندما تكون هناك قوة محصلة على جسم، فإنها يمكن أن تسبب
+                    تسارعاً يعتمد على كتلة الجسم.
+                </p>
+            </div>
+
+            <div class="glass explain-card">
+                <h3>🧠 الفكرة الأساسية</h3>
+
+                <div class="simple-rule">
+
+                    <div class="rule">
+                        <strong>🏃 الكينماتيك</strong>
+                        <span>
+                            يصف الحركة: الموقع، السرعة، التسارع والزمن.
+                        </span>
+                    </div>
+
+                    <div class="rule">
+                        <strong>⚙️ الديناميك</strong>
+                        <span>
+                            يربط الحركة بالقوى والعزوم والكتلة.
+                        </span>
+                    </div>
+
+                    <div class="rule">
+                        <strong>🌀 الدوران</strong>
+                        <span>
+                            يدرس كيف تسبب العزوم تغيراً في الحركة الدورانية.
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="concept-cards">
+
+            <div class="concept">
+                <div class="icon">🏃</div>
+                <h3>الحركة</h3>
+                <p>
+                    أين الجسم؟ كم يقطع؟ ما سرعته؟ وهل تتغير سرعته؟
+                </p>
+            </div>
+
+            <div class="concept">
+                <div class="icon">💥</div>
+                <h3>القوة</h3>
+                <p>
+                    ما الذي يسبب تغير الحركة؟ وما هي محصلة القوى؟
+                </p>
+            </div>
+
+            <div class="concept">
+                <div class="icon">🌀</div>
+                <h3>الدوران</h3>
+                <p>
+                    كيف تجعل القوة الجسم يدور؟ وما مقدار العزم الناتج؟
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =====================================================
+     LABS
+===================================================== -->
+
+<section class="section lab-section" id="labs">
+<div class="container">
+
+    <div class="section-title">
+        <div class="eyebrow">التجارب التفاعلية</div>
+        <h2>مختبرات الديناميك</h2>
+        <p>
+            ثلاث مراحل مترابطة: نرى الحركة، نفهم سببها، ثم ننتقل إلى الدوران.
+        </p>
+    </div>
+
+
+    <div class="lab-tabs">
+
+        <button class="lab-tab active" id="tab-motion"
+                onclick="openLab('motion')">
+            <strong>🏃 مختبر الحركة</strong>
+            <span>الموقع • السرعة • التسارع</span>
+        </button>
+
+        <button class="lab-tab" id="tab-forces"
+                onclick="openLab('forces')">
+            <strong>⚙️ مختبر القوى</strong>
+            <span>ΣF • الكتلة • التسارع</span>
+        </button>
+
+        <button class="lab-tab" id="tab-rotation"
+                onclick="openLab('rotation')">
+            <strong>🌀 مختبر الدوران</strong>
+            <span>العزم • الاتزان • الحركة الزاوية</span>
+        </button>
+
+    </div>
+
+
+<!-- =====================================================
+     LAB 1 - MOTION
+===================================================== -->
+
+<div class="lab active" id="lab-motion">
+
+    <div class="lab-header">
+
+        <div>
+            <div class="badge">LAB 01</div>
+            <h2>مختبر الحركة</h2>
+
+            <p>
+                ابدأ من أبسط سؤال:
+                <strong>كيف يتحرك الجسم؟</strong>
+                أدخل الكتلة والقيم التي تعرفها، ثم دع التجربة تحسب
+                الكمية المجهولة وتعرض الحركة أمامك.
+            </p>
+        </div>
+
+        <div class="lab-number">01</div>
+
+    </div>
+
+
+    <div class="lab-layout">
+
+        <!-- Controls -->
+
+        <aside class="glass controls">
+
+            <h3>🎛️ إعداد التجربة</h3>
+
+            <div class="control-group">
+                <label>
+                    ما الذي تريد حسابه؟
+                </label>
+
+                <select id="motionUnknown">
+                    <option value="velocity">السرعة v</option>
+                    <option value="distance">المسافة d</option>
+                    <option value="time">الزمن t</option>
+                    <option value="acceleration">التسارع a</option>
+                </select>
+            </div>
+
+
+            <div class="control-group">
+                <label>المسافة <span>m</span></label>
+                <input id="motionDistance"
+                       type="number"
+                       value="60"
+                       min="0"
+                       step="0.1">
+            </div>
+
+
+            <div class="control-group">
+                <label>الزمن <span>s</span></label>
+                <input id="motionTime"
+                       type="number"
+                       value="10"
+                       min="0"
+                       step="0.1">
+            </div>
+
+
+            <div class="control-group">
+                <label>السرعة الابتدائية <span>m/s</span></label>
+                <input id="motionVelocity"
+                       type="number"
+                       value="6"
+                       step="0.1">
+            </div>
+
+
+            <div class="control-group">
+                <label>التسارع <span>m/s²</span></label>
+                <input id="motionAcceleration"
+                       type="number"
+                       value="0"
+                       step="0.1">
+            </div>
+
+
+            <button class="btn btn-primary"
+                    onclick="calculateMotion()">
+                ▶ احسب وابدأ التجربة
+            </button>
+
+            <div class="btn-row" style="margin-top:10px">
+
+                <button class="btn btn-secondary"
+                        onclick="toggleMotion()">
+                    ⏯ تشغيل / إيقاف
+                </button>
+
+                <button class="btn btn-secondary"
+                        onclick="resetMotion()">
+                    ↻ إعادة
+                </button>
+
+            </div>
+
+
+            <div class="result-box">
+
+                <small>النتيجة</small>
+
+                <strong id="motionResult">
+                    6.00 m/s
+                </strong>
+
+                <div class="formula" id="motionFormula">
+                    v = d / t = 60 / 10 = 6 m/s
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Simulation -->
+
+        <div class="sim-panel">
+
+            <div class="glass canvas-wrap">
+                <canvas id="motionCanvas"
+                        width="900"
+                        height="420"></canvas>
+
+                <div class="scrub">
+
+                    <label>
+                        <span>استكشف لحظة من الحركة</span>
+                        <span id="motionScrubLabel">0.0 s</span>
+                    </label>
+
+                    <input id="motionScrub"
+                           type="range"
+                           min="0"
+                           max="10"
+                           step="0.1"
+                           value="0"
+                           oninput="scrubMotion()">
+
+                </div>
+
+                <div class="sim-toolbar">
+
+                    <button class="btn btn-secondary"
+                            onclick="toggleMotion()">
+                        ⏯ تشغيل
+                    </button>
+
+                    <button class="btn btn-secondary"
+                            onclick="resetMotion()">
+                        ↻ إعادة
+                    </button>
+
+                </div>
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat">
+                    <small>الزمن</small>
+                    <strong id="motionLiveTime">0.00 s</strong>
+                </div>
+
+                <div class="stat">
+                    <small>الموقع</small>
+                    <strong id="motionLiveDistance">0.00 m</strong>
+                </div>
+
+                <div class="stat">
+                    <small>السرعة</small>
+                    <strong id="motionLiveVelocity">6.00 m/s</strong>
+                </div>
+
+                <div class="stat">
+                    <small>التسارع</small>
+                    <strong id="motionLiveAcceleration">0.00 m/s²</strong>
+                </div>
+
+            </div>
+
+
+            <div class="graph-grid">
+
+                <div class="glass graph-card">
+                    <h4>الموقع — الزمن</h4>
+                    <canvas id="positionGraph"
+                            width="400"
+                            height="180"></canvas>
+                </div>
+
+                <div class="glass graph-card">
+                    <h4>السرعة — الزمن</h4>
+                    <canvas id="velocityGraph"
+                            width="400"
+                            height="180"></canvas>
+                </div>
+
+                <div class="glass graph-card">
+                    <h4>التسارع — الزمن</h4>
+                    <canvas id="accelerationGraph"
+                            width="400"
+                            height="180"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="glass learning">
+
+        <h3>📖 ماذا تعلمنا هنا؟</h3>
+
+        <p>
+            الحركة تصف ما يحدث للجسم مع الزمن.
+            إذا كانت السرعة ثابتة فإن التسارع يساوي صفراً.
+            وإذا تغيرت السرعة مع الزمن، فهناك تسارع.
+        </p>
+
+        <div class="formula-large">
+            v = Δx / Δt
+        </div>
+
+        <div class="steps">
+
+            <div class="step">
+                <b>1</b>
+                <span>المسافة تخبرنا كم تحرك الجسم.</span>
+            </div>
+
+            <div class="step">
+                <b>2</b>
+                <span>السرعة تخبرنا مدى سرعة تغير الموقع.</span>
+            </div>
+
+            <div class="step">
+                <b>3</b>
+                <span>التسارع يخبرنا كيف تتغير السرعة.</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     LAB 2 - FORCES
+===================================================== -->
+
+<div class="lab" id="lab-forces">
+
+    <div class="lab-header">
+
+        <div>
+            <div class="badge">LAB 02</div>
+
+            <h2>مختبر القوى</h2>
+
+            <p>
+                الآن ننتقل للسؤال الأهم:
+                <strong>لماذا تغيرت حركة الجسم؟</strong>
+                هنا نرى القوى المؤثرة على عربة، ونحسب محصلتها وتسارعها.
+            </p>
+        </div>
+
+        <div class="lab-number">02</div>
+
+    </div>
+
+
+    <div class="lab-layout">
+
+        <aside class="glass controls">
+
+            <h3>🎛️ القوى المؤثرة</h3>
+
+            <div class="control-group">
+
+                <label>ما الذي تريد حسابه؟</label>
+
+                <select id="forceUnknown"
+                        onchange="updateForceInputs()">
+
+                    <option value="acceleration">
+                        التسارع a
+                    </option>
+
+                    <option value="netForce">
+                        القوة المحصلة ΣF
+                    </option>
+
+                    <option value="mass">
+                        الكتلة m
+                    </option>
+
+                    <option value="rightForce">
+                        القوة المطلوبة يميناً
+                    </option>
+
+                    <option value="leftForce">
+                        القوة المطلوبة يساراً
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="control-group">
+
+                <label>
+                    الكتلة
+                    <span>kg</span>
+                </label>
+
+                <input id="forceMass"
+                       type="number"
+                       value="10"
+                       min=".1"
+                       step=".1">
+
+            </div>
+
+
+            <div class="control-group">
+
+                <label>
+                    قوة اليمين
+                    <span>N</span>
+                </label>
+
+                <input id="forceRight"
+                       type="number"
+                       value="60"
+                       step=".1">
+
+            </div>
+
+
+            <div class="control-group">
+
+                <label>
+                    قوة اليسار
+                    <span>N</span>
+                </label>
+
+                <input id="forceLeft"
+                       type="number"
+                       value="20"
+                       step=".1">
+
+            </div>
+
+
+            <div class="control-group">
+
+                <label>
+                    التسارع المطلوب
+                    <span>m/s²</span>
+                </label>
+
+                <input id="forceTargetAcceleration"
+                       type="number"
+                       value="4"
+                       step=".1">
+
+            </div>
+
+
+            <div class="control-group">
+
+                <label>
+                    الاحتكاك
+                    <span>اختياري</span>
+                </label>
+
+                <select id="frictionEnabled"
+                        onchange="toggleFriction()">
+
+                    <option value="no">سطح أملس</option>
+                    <option value="yes">سطح خشن</option>
+
+                </select>
+
+            </div>
+
+
+            <div id="frictionControls"
+                 style="display:none">
+
+                <div class="control-group">
+
+                    <label>
+                        معامل الاحتكاك μ
+                    </label>
+
+                    <input id="frictionCoefficient"
+                           type="number"
+                           value=".15"
+                           min="0"
+                           step=".01">
+
+                </div>
+
+            </div>
+
+
+            <button class="btn btn-primary"
+                    onclick="calculateForce()">
+                ⚡ احسب وابدأ التجربة
+            </button>
+
+
+            <div class="btn-row"
+                 style="margin-top:10px">
+
+                <button class="btn btn-secondary"
+                        onclick="toggleForce()">
+                    ⏯ تشغيل
+                </button>
+
+                <button class="btn btn-secondary"
+                        onclick="resetForce()">
+                    ↻ إعادة
+                </button>
+
+            </div>
+
+
+            <div class="result-box">
+
+                <small>النتيجة</small>
+
+                <strong id="forceResult">
+                    4.00 m/s²
+                </strong>
+
+                <div class="formula"
+                     id="forceFormula">
+                    ΣF = 60 − 20 = 40 N
+                    <br>
+                    a = ΣF / m = 40 / 10 = 4 m/s²
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <div class="sim-panel">
+
+            <div class="glass canvas-wrap">
+
+                <canvas id="forceCanvas"
+                        width="900"
+                        height="420"></canvas>
+
+                <div class="sim-toolbar">
+
+                    <button class="btn btn-secondary"
+                            onclick="toggleForce()">
+                        ⏯ تشغيل / إيقاف
+                    </button>
+
+                    <button class="btn btn-secondary"
+                            onclick="resetForce()">
+                        ↻ إعادة
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat">
+                    <small>محصلة القوى</small>
+                    <strong id="liveNetForce">40.00 N</strong>
+                </div>
+
+                <div class="stat">
+                    <small>التسارع</small>
+                    <strong id="liveForceAcceleration">
+                        4.00 m/s²
+                    </strong>
+                </div>
+
+                <div class="stat">
+                    <small>السرعة</small>
+                    <strong id="liveForceVelocity">
+                        0.00 m/s
+                    </strong>
+                </div>
+
+                <div class="stat">
+                    <small>الوزن</small>
+                    <strong id="liveWeight">
+                        98.10 N
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="force-grid">
+
+                <div class="glass force-card">
+                    <h4>→ قوة اليمين</h4>
+                    <div class="value"
+                         id="forceRightLive">
+                        60 N
+                    </div>
+                    <div class="direction">
+                        اتجاه موجب
+                    </div>
+                </div>
+
+                <div class="glass force-card">
+                    <h4>← قوة اليسار</h4>
+                    <div class="value"
+                         id="forceLeftLive">
+                        20 N
+                    </div>
+                    <div class="direction">
+                        اتجاه سالب
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="glass learning">
+
+        <h3>📖 قوانين نيوتن</h3>
+
+        <div class="formula-large">
+            ΣF = ma
+        </div>
+
+        <p>
+            لا نهتم فقط بمقدار القوة، بل نهتم باتجاه جميع القوى.
+            القوة التي تدفع الجسم إلى اليمين والقوة التي تدفعه إلى اليسار
+            تتنافس لتحديد المحصلة.
+        </p>
+
+    </div>
+
+
+    <div class="laws"
+         style="margin-top:20px">
+
+        <div class="glass law">
+
+            <div class="law-number">1</div>
+
+            <h3>قانون نيوتن الأول</h3>
+
+            <p>
+                إذا كانت محصلة القوى تساوي صفراً، يبقى الجسم ساكناً
+                أو يستمر بسرعة ثابتة.
+            </p>
+
+        </div>
+
+
+        <div class="glass law">
+
+            <div class="law-number">2</div>
+
+            <h3>قانون نيوتن الثاني</h3>
+
+            <p>
+                محصلة القوى تساوي حاصل ضرب الكتلة في التسارع:
+                ΣF = ma.
+            </p>
+
+        </div>
+
+
+        <div class="glass law">
+
+            <div class="law-number">3</div>
+
+            <h3>قانون نيوتن الثالث</h3>
+
+            <p>
+                لكل فعل رد فعل مساوٍ له في المقدار ومعاكس له في الاتجاه،
+                وتؤثر القوتان على جسمين مختلفين.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     LAB 3 - ROTATION
+===================================================== -->
+
+<div class="lab" id="lab-rotation">
+
+    <div class="lab-header">
+
+        <div>
+
+            <div class="badge">LAB 03</div>
+
+            <h2>مختبر الدوران</h2>
+
+            <p>
+                بعد أن فهمنا الحركة والقوى، ننتقل إلى الحركة الدورانية.
+                هنا سنكتشف كيف تستطيع القوة أن تجعل الجسم يدور،
+                ولماذا يعتمد تأثيرها على مكان واتجاه تطبيقها.
+            </p>
+
+        </div>
+
+        <div class="lab-number">03</div>
+
+    </div>
+
+
+    <div class="lab-layout">
+
+        <aside class="glass controls">
+
+            <h3>🌀 إعداد العزم</h3>
+
+            <div class="rotation-controls">
+
+                <div class="control-group">
+
+                    <label>
+                        القوة F
+                        <span>N</span>
+                    </label>
+
+                    <input id="torqueForce"
+                           type="number"
+                           value="50"
+                           min="0"
+                           step=".1">
+
+                </div>
+
+
+                <div class="control-group">
+
+                    <label>
+                        المسافة r
+                        <span>m</span>
+                    </label>
+
+                    <input id="torqueRadius"
+                           type="number"
+                           value="2"
+                           min=".1"
+                           step=".1">
+
+                </div>
+
+
+                <div class="control-group">
+
+                    <label>
+                        الزاوية θ
+                        <span>°</span>
+                    </label>
+
+                    <input id="torqueAngle"
+                           type="number"
+                           value="90"
+                           min="0"
+                           max="180"
+                           step="1">
+
+                </div>
+
+
+                <div class="control-group">
+
+                    <label>
+                        عزم القصور I
+                        <span>kg·m²</span>
+                    </label>
+
+                    <input id="momentInertia"
+                           type="number"
+                           value="10"
+                           min=".1"
+                           step=".1">
+
+                </div>
+
+            </div>
+
+
+            <div class="control-group">
+
+                <label>
+                    اتجاه القوة
+                </label>
+
+                <select id="torqueDirection">
+
+                    <option value="ccw">
+                        ↺ عكس عقارب الساعة
+                    </option>
+
+                    <option value="cw">
+                        ↻ مع عقارب الساعة
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button class="btn btn-primary"
+                    onclick="calculateTorque()">
+                🌀 احسب وابدأ الدوران
+            </button>
+
+
+            <div class="btn-row"
+                 style="margin-top:10px">
+
+                <button class="btn btn-secondary"
+                        onclick="toggleRotation()">
+                    ⏯ تشغيل
+                </button>
+
+                <button class="btn btn-secondary"
+                        onclick="resetRotation()">
+                    ↻ إعادة
+                </button>
+
+            </div>
+
+
+            <div class="result-box">
+
+                <small>العزم الناتج</small>
+
+                <strong id="torqueResult">
+                    100.00 N·m
+                </strong>
+
+                <div class="formula"
+                     id="torqueFormula">
+                    τ = Fr sin(θ)
+                </div>
+
+            </div>
+
+
+            <div class="torque-status">
+
+                <strong id="rotationStatus">
+                    ↺ عزم عكس عقارب الساعة
+                </strong>
+
+                <span id="rotationStatusText"
+                      style="color:var(--muted);font-size:13px">
+                    العارضة لديها ميل للدوران.
+                </span>
+
+            </div>
+
+        </aside>
+
+
+        <div class="sim-panel">
+
+            <div class="glass canvas-wrap">
+
+                <canvas id="rotationCanvas"
+                        width="900"
+                        height="420"></canvas>
+
+                <div class="sim-toolbar">
+
+                    <button class="btn btn-secondary"
+                            onclick="toggleRotation()">
+                        ⏯ تشغيل / إيقاف
+                    </button>
+
+                    <button class="btn btn-secondary"
+                            onclick="resetRotation()">
+                        ↻ إعادة
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat">
+                    <small>العزم</small>
+                    <strong id="liveTorque">
+                        100.00 N·m
+                    </strong>
+                </div>
+
+                <div class="stat">
+                    <small>التسارع الزاوي</small>
+                    <strong id="liveAlpha">
+                        10.00 rad/s²
+                    </strong>
+                </div>
+
+                <div class="stat">
+                    <small>السرعة الزاوية</small>
+                    <strong id="liveOmega">
+                        0.00 rad/s
+                    </strong>
+                </div>
+
+                <div class="stat">
+                    <small>الزاوية</small>
+                    <strong id="liveTheta">
+                        0.00°
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="glass learning">
+
+                <h3>📐 قانون العزم</h3>
+
+                <div class="formula-large">
+                    τ = Fr sin(θ)
+                </div>
+
+                <p>
+                    العزم لا يعتمد على القوة وحدها.
+                    يعتمد أيضاً على بعد القوة عن محور الدوران
+                    وعلى الزاوية التي تؤثر بها القوة.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="glass learning">
+
+        <h3>⚖️ الاتزان الدوراني</h3>
+
+        <p>
+            إذا أثرت عدة عزوم على جسم، فإن الجسم يكون في اتزان دوراني
+            عندما تكون محصلة العزوم مساوية للصفر.
+        </p>
+
+        <div class="formula-large">
+            Στ = 0
+        </div>
+
+        <div class="steps">
+
+            <div class="step">
+                <b>1</b>
+                <span>حدد محور الدوران.</span>
+            </div>
+
+            <div class="step">
+                <b>2</b>
+                <span>حدد القوى وأماكن تأثيرها.</span>
+            </div>
+
+            <div class="step">
+                <b>3</b>
+                <span>احسب كل عزم بشكل منفصل.</span>
+            </div>
+
+            <div class="step">
+                <b>4</b>
+                <span>اجمع العزوم مع مراعاة الاتجاه.</span>
+            </div>
+
+            <div class="step">
+                <b>5</b>
+                <span>إذا كان مجموع العزوم صفراً، يكون النظام متزناً دورانياً.</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="glass learning">
+
+        <h3>🚀 العلاقة بين الحركة الخطية والدورانية</h3>
+
+        <p>
+            لاحظ التشابه بين القوانين.
+            في الحركة الخطية لدينا القوة والتسارع،
+            وفي الحركة الدورانية لدينا العزم والتسارع الزاوي.
+        </p>
+
+        <div class="formula-large">
+            ΣF = ma
+            &nbsp;&nbsp;&nbsp; ⇄ &nbsp;&nbsp;&nbsp;
+            Στ = Iα
+        </div>
+
+        <p>
+            <strong>F</strong> تمثل القوة،
+            <strong>m</strong> الكتلة،
+            <strong>a</strong> التسارع.
+            وفي الجانب الدوراني،
+            <strong>τ</strong> العزم،
+            <strong>I</strong> عزم القصور الذاتي،
+            و<strong>α</strong> التسارع الزاوي.
+        </p>
+
+    </div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     UNDERSTANDING CHECK
+===================================================== -->
+
+<section class="section">
+<div class="container">
+
+    <div class="section-title">
+        <div class="eyebrow">اختبر نفسك</div>
+        <h2>تحقق من فهمك</h2>
+        <p>
+            الأسئلة هنا ليست للحفظ، بل للتأكد أنك فهمت الفكرة الفيزيائية.
+        </p>
+    </div>
+
+
+    <div class="glass quiz">
+
+        <div class="quiz-question">
+            عربة كتلتها 10 kg تؤثر عليها قوة مقدارها 50 N إلى اليمين
+            وقوة مقدارها 20 N إلى اليسار.
+            ما محصلة القوى؟
+        </div>
+
+
+        <div class="quiz-options">
+
+            <button class="quiz-option"
+                    onclick="checkQuiz(false)">
+                70 N
+            </button>
+
+            <button class="quiz-option"
+                    onclick="checkQuiz(true)">
+                30 N
+            </button>
+
+            <button class="quiz-option"
+                    onclick="checkQuiz(false)">
+                20 N
+            </button>
+
+            <button class="quiz-option"
+                    onclick="checkQuiz(false)">
+                2 N
+            </button>
+
+        </div>
+
+
+        <div class="quiz-result"
+             id="quizResult">
+            اختر إجابة لترى التفسير.
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+</main>
+
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-brand">
+            Σ مخبر الديناميك
+        </div>
+
+        <p>
+            تعلّم • جرّب • افهم
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* =====================================================
+   GLOBAL HELPERS
+===================================================== */
+
+function $(id){
+    return document.getElementById(id);
+}
+
+function clamp(value,min,max){
+    return Math.max(min,Math.min(max,value));
+}
+
+function scrollToSection(id){
+    const el=$(id);
+    if(el) el.scrollIntoView({behavior:"smooth"});
+}
+
+
+/* =====================================================
+   LAB NAVIGATION
+===================================================== */
+
+function openLab(name){
+
+    document.querySelectorAll(".lab").forEach(lab=>{
+        lab.classList.remove("active");
+    });
+
+    document.querySelectorAll(".lab-tab").forEach(tab=>{
+        tab.classList.remove("active");
+    });
+
+    const lab=$("lab-"+name);
+    const tab=$("tab-"+name);
+
+    if(lab) lab.classList.add("active");
+    if(tab) tab.classList.add("active");
+
+    document.getElementById("labs").scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+
+    if(name==="motion") drawMotion();
+    if(name==="forces") drawForce();
+    if(name==="rotation") drawRotation();
+}
+
+
+/* =====================================================
+   LAB 1 - MOTION
+===================================================== */
+
+const motion={
+    running:false,
+    t:0,
+    duration:10,
+    distance:60,
+    velocity:6,
+    acceleration:0,
+    startVelocity:6,
+    history:[]
+};
+
+let motionLast=performance.now();
+
+function calculateMotion(){
+
+    const unknown=$("motionUnknown").value;
+
+    let d=parseFloat($("motionDistance").value);
+    let t=parseFloat($("motionTime").value);
+    let v=parseFloat($("motionVelocity").value);
+    let a=parseFloat($("motionAcceleration").value);
+
+    if(!Number.isFinite(d)) d=0;
+    if(!Number.isFinite(t)) t=0;
+    if(!Number.isFinite(v)) v=0;
+    if(!Number.isFinite(a)) a=0;
+
+    let result=0;
+    let formula="";
+
+    /*
+      حالات الحركة المنتظمة الأساسية
+    */
+
+    if(unknown==="velocity"){
+
+        if(t<=0){
+            alert("الزمن يجب أن يكون أكبر من صفر.");
+            return;
+        }
+
+        result=d/t;
+
+        motion.velocity=result;
+        motion.startVelocity=result;
+        motion.acceleration=0;
+        motion.duration=t;
+        motion.distance=d;
+
+        formula=
+            `v = d / t = ${d} / ${t} = ${result.toFixed(2)} m/s`;
+
+    }
+
+    else if(unknown==="distance"){
+
+        result=v*t;
+
+        motion.distance=result;
+        motion.startVelocity=v;
+        motion.velocity=v;
+        motion.acceleration=0;
+        motion.duration=t;
+
+        $("motionDistance").value=result.toFixed(2);
+
+        formula=
+            `d = v × t = ${v} × ${t} = ${result.toFixed(2)} m`;
+
+    }
+
+    else if(unknown==="time"){
+
+        if(v===0){
+            alert("لا يمكن حساب الزمن من d/v عندما تكون السرعة صفراً.");
+            return;
+        }
+
+        result=d/v;
+
+        motion.duration=result;
+        motion.distance=d;
+        motion.startVelocity=v;
+        motion.velocity=v;
+        motion.acceleration=0;
+
+        $("motionTime").value=result.toFixed(2);
+
+        formula=
+            `t = d / v = ${d} / ${v} = ${result.toFixed(2)} s`;
+
+    }
+
+    else if(unknown==="acceleration"){
+
+        /*
+          إذا أدخل المستخدم سرعة ابتدائية فقط،
+          نستخدم التسارع المدخل للمحاكاة.
+        */
+
+        result=a;
+
+        motion.acceleration=a;
+        motion.startVelocity=v;
+        motion.velocity=v;
+        motion.duration=Math.max(t,10);
+        motion.distance=Math.max(d,100);
+
+        formula=
+            `a = ${result.toFixed(2)} m/s²`;
+
+    }
+
+    motion.t=0;
+    motion.running=true;
+    motion.history=[];
+
+    $("motionResult").textContent=
+        formatNumber(result)+" "+
+        (unknown==="time"?"s":
+        unknown==="distance"?"m":
+        unknown==="acceleration"?"m/s²":"m/s");
+
+    $("motionFormula").textContent=formula;
+
+    $("motionScrub").max=motion.duration;
+
+    drawMotion();
+}
+
+function formatNumber(n){
+    return Number(n).toFixed(2);
+}
+
+
+function toggleMotion(){
+
+    motion.running=!motion.running;
+}
+
+
+function resetMotion(){
+
+    motion.running=false;
+    motion.t=0;
+    motion.history=[];
+
+    drawMotion();
+}
+
+
+function scrubMotion(){
+
+    motion.t=parseFloat($("motionScrub").value)||0;
+    motion.running=false;
+
+    drawMotion();
+}
+
+
+function updateMotionPhysics(dt){
+
+    if(!motion.running) return;
+
+    motion.t+=dt;
+
+    if(motion.t>=motion.duration){
+
+        motion.t=motion.duration;
+        motion.running=false;
+
+    }
+
+    if(Math.abs(motion.acceleration)<0.0001){
+
+        motion.velocity=motion.startVelocity;
+
+    }else{
+
+        motion.velocity=
+            motion.startVelocity+
+            motion.acceleration*motion.t;
+
+    }
+
+    if(Math.abs(motion.acceleration)<0.0001){
+
+        motion.distance=
+            motion.startVelocity*motion.duration;
+
+    }
+
+    motion.history.push({
+        t:motion.t,
+        x:getMotionPosition(),
+        v:motion.velocity,
+        a:motion.acceleration
+    });
+
+    if(motion.history.length>500){
+        motion.history.shift();
+    }
+}
+
+
+function getMotionPosition(){
+
+    if(Math.abs(motion.acceleration)<0.0001){
+
+        return motion.startVelocity*motion.t;
+
+    }
+
+    return (
+        motion.startVelocity*motion.t+
+        .5*motion.acceleration*motion.t*motion.t
+    );
+}
+
+
+function drawMotion(){
+
+    const canvas=$("motionCanvas");
+    const ctx=canvas.getContext("2d");
+
+    const w=canvas.width;
+    const h=canvas.height;
+
+    ctx.clearRect(0,0,w,h);
+
+    /*
+      خلفية
+    */
+
+    ctx.fillStyle="#0b0612";
+    ctx.fillRect(0,0,w,h);
+
+    /*
+      شبكة
+    */
+
+    ctx.strokeStyle="rgba(190,140,255,.08)";
+    ctx.lineWidth=1;
+
+    for(let x=0;x<w;x+=45){
+
+        ctx.beginPath();
+        ctx.moveTo(x,0);
+        ctx.lineTo(x,h);
+        ctx.stroke();
+
+    }
+
+    for(let y=0;y<h;y+=45){
+
+        ctx.beginPath();
+        ctx.moveTo(0,y);
+        ctx.lineTo(w,y);
+        ctx.stroke();
+
+    }
+
+    /*
+      الأرض
+    */
+
+    const ground=h*.66;
+
+    ctx.strokeStyle="rgba(192,132,252,.4)";
+    ctx.lineWidth=3;
+
+    ctx.beginPath();
+    ctx.moveTo(50,ground);
+    ctx.lineTo(w-50,ground);
+    ctx.stroke();
+
+
+    /*
+      تدريج المسافة
+    */
+
+    const maxDistance=
+        Math.max(
+            100,
+            motion.distance,
+            getMotionPosition()
+        );
+
+    for(let i=0;i<=100;i+=20){
+
+        const x=60+(w-120)*(i/100);
+
+        ctx.strokeStyle="rgba(255,255,255,.16)";
+        ctx.lineWidth=1;
+
+        ctx.beginPath();
+        ctx.moveTo(x,ground-10);
+        ctx.lineTo(x,ground+10);
+        ctx.stroke();
+
+        ctx.fillStyle="#a998b9";
+        ctx.font="12px Arial";
+        ctx.textAlign="center";
+
+        ctx.fillText(
+            i+" m",
+            x,
+            ground+30
+        );
+    }
+
+
+    /*
+      العربة
+    */
+
+    const positionPercent=
+        clamp(
+            getMotionPosition()/maxDistance,
+            0,
+            1
+        );
+
+    const cartX=
+        70+
+        (w-140)*positionPercent;
+
+    const cartY=ground-60;
+
+    ctx.shadowBlur=25;
+    ctx.shadowColor="rgba(155,92,255,.5)";
+
+    ctx.fillStyle="#6d28d9";
+    roundRect(
+        ctx,
+        cartX-38,
+        cartY,
+        76,
+        42,
+        10
+    );
+
+    ctx.shadowBlur=0;
+
+    /*
+      عجلات
+    */
+
+    ctx.fillStyle="#d7c8e4";
+
+    ctx.beginPath();
+    ctx.arc(cartX-22,ground-8,8,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(cartX+22,ground-8,8,0,Math.PI*2);
+    ctx.fill();
+
+
+    /*
+      سهم السرعة
+    */
+
+    const arrowLength=
+        clamp(
+            Math.abs(motion.velocity)*9,
+            25,
+            130
+        );
+
+    drawArrow(
+        ctx,
+        cartX,
+        cartY-18,
+        cartX+arrowLength,
+        cartY-18,
+        "#c084fc",
+        3
+    );
+
+    ctx.fillStyle="#fff";
+    ctx.font="bold 14px Arial";
+    ctx.textAlign="center";
+    ctx.fillText(
+        "v = "+formatNumber(motion.velocity)+" m/s",
+        cartX,
+        cartY-38
+    );
+
+
+    /*
+      معلومات داخل الرسم
+    */
+
+    ctx.textAlign="right";
+    ctx.fillStyle="#b9a9c9";
+    ctx.font="14px Arial";
+
+    ctx.fillText(
+        "الحركة الحالية",
+        w-40,
+        35
+    );
+
+    ctx.fillStyle="#fff";
+    ctx.font="bold 17px Arial";
+
+    ctx.fillText(
+        "t = "+formatNumber(motion.t)+" s",
+        w-40,
+        61
+    );
+
+
+    updateMotionUI();
+    drawGraph("positionGraph",motion.history,"x");
+    drawGraph("velocityGraph",motion.history,"v");
+    drawGraph("accelerationGraph",motion.history,"a");
+}
+
+
+function updateMotionUI(){
+
+    const x=getMotionPosition();
+
+    $("motionLiveTime").textContent=
+        formatNumber(motion.t)+" s";
+
+    $("motionLiveDistance").textContent=
+        formatNumber(x)+" m";
+
+    $("motionLiveVelocity").textContent=
+        formatNumber(motion.velocity)+" m/s";
+
+    $("motionLiveAcceleration").textContent=
+        formatNumber(motion.acceleration)+" m/s²";
+
+    $("motionScrub").value=motion.t;
+
+    $("motionScrubLabel").textContent=
+        formatNumber(motion.t)+" s";
+}
+
+
+/* =====================================================
+   GRAPH ENGINE
+===================================================== */
+
+function drawGraph(id,data,key){
+
+    const canvas=$(id);
+
+    if(!canvas) return;
+
+    const ctx=canvas.getContext("2d");
+
+    const w=canvas.width;
+    const h=canvas.height;
+
+    ctx.clearRect(0,0,w,h);
+
+    ctx.fillStyle="#0a0610";
+    ctx.fillRect(0,0,w,h);
+
+    ctx.strokeStyle="rgba(255,255,255,.07)";
+    ctx.lineWidth=1;
+
+    for(let x=0;x<w;x+=40){
+
+        ctx.beginPath();
+        ctx.moveTo(x,0);
+        ctx.lineTo(x,h);
+        ctx.stroke();
+
+    }
+
+    for(let y=0;y<h;y+=35){
+
+        ctx.beginPath();
+        ctx.moveTo(0,y);
+        ctx.lineTo(w,y);
+        ctx.stroke();
+
+    }
+
+    if(data.length<2) return;
+
+    const values=data.map(item=>item[key]);
+
+    let min=Math.min(...values);
+    let max=Math.max(...values);
+
+    if(min===max){
+        min-=1;
+        max+=1;
+    }
+
+    const pad=20;
+
+    ctx.strokeStyle="#a855f7";
+    ctx.lineWidth=3;
+
+    ctx.beginPath();
+
+    data.forEach((item,i)=>{
+
+        const x=
+            pad+
+            (w-pad*2)*
+            (i/(data.length-1));
+
+        const normalized=
+            (item[key]-min)/(max-min);
+
+        const y=
+            h-pad-
+            normalized*(h-pad*2);
+
+        if(i===0){
+            ctx.moveTo(x,y);
+        }else{
+            ctx.lineTo(x,y);
+        }
+
+    });
+
+    ctx.stroke();
+}
+
+
+function roundRect(ctx,x,y,w,h,r){
+
+    ctx.beginPath();
+
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+
+    ctx.fill();
+}
+
+
+function drawArrow(ctx,x1,y1,x2,y2,color,width){
+
+    const angle=Math.atan2(y2-y1,x2-x1);
+    const head=10;
+
+    ctx.strokeStyle=color;
+    ctx.fillStyle=color;
+    ctx.lineWidth=width;
+
+    ctx.beginPath();
+    ctx.moveTo(x1,y1);
+    ctx.lineTo(x2,y2);
+    ctx.stroke();
+
+    ctx.beginPath();
+
+    ctx.moveTo(x2,y2);
+
+    ctx.lineTo(
+        x2-head*Math.cos(angle-Math.PI/6),
+        y2-head*Math.sin(angle-Math.PI/6)
+    );
+
+    ctx.lineTo(
+        x2-head*Math.cos(angle+Math.PI/6),
+        y2-head*Math.sin(angle+Math.PI/6)
+    );
+
+    ctx.closePath();
+    ctx.fill();
+}
+
+
+/* =====================================================
+   LAB 2 - FORCES
+===================================================== */
+
+const force={
+    running:false,
+    t:0,
+    mass:10,
+    right:60,
+    left:20,
+    acceleration:4,
+    velocity:0,
+    position:0,
+    friction:0,
+    net:40
+};
+
+function toggleFriction(){
+
+    $("frictionControls").style.display=
+        $("frictionEnabled").value==="yes"
+        ? "block"
+        : "none";
+}
+
+
+function updateForceInputs(){
+
+    /*
+      الحقول تبقى مرئية دائماً حتى يستطيع الطالب
+      مقارنة القيم بسهولة.
+    */
+}
+
+
+function calculateForce(){
+
+    let mass=parseFloat($("forceMass").value);
+    let right=parseFloat($("forceRight").value);
+    let left=parseFloat($("forceLeft").value);
+    let target=parseFloat($("forceTargetAcceleration").value);
+
+    if(!Number.isFinite(mass)||mass<=0){
+        alert("أدخل كتلة صحيحة أكبر من صفر.");
+        return;
+    }
+
+    if(!Number.isFinite(right)) right=0;
+    if(!Number.isFinite(left)) left=0;
+    if(!Number.isFinite(target)) target=0;
+
+    const unknown=$("forceUnknown").value;
+
+    if(unknown==="acceleration"){
+
+        force.net=right-left;
+
+        force.acceleration=
+            force.net/mass;
+
+    }
+
+    else if(unknown==="netForce"){
+
+        force.acceleration=target;
+        force.net=mass*target;
+
+        /*
+          نبقي القوة اليمنى كما هي،
+          ونحسب اليسرى لتحقيق المحصلة.
+        */
+
+        left=right-force.net;
+
+        $("forceLeft").value=left.toFixed(2);
+
+    }
+
+    else if(unknown==="mass"){
+
+        force.net=right-left;
+
+        if(Math.abs(target)<.00001){
+            alert("التسارع يجب ألا يكون صفراً لحساب الكتلة بهذه الطريقة.");
+            return;
+        }
+
+        mass=Math.abs(force.net/target);
+
+        $("forceMass").value=mass.toFixed(2);
+
+        force.acceleration=target;
+
+    }
+
+    else if(unknown==="rightForce"){
+
+        force.acceleration=target;
+        force.net=mass*target;
+
+        right=force.net+left;
+
+        $("forceRight").value=right.toFixed(2);
+
+    }
+
+    else if(unknown==="leftForce"){
+
+        force.acceleration=target;
+        force.net=mass*target;
+
+        left=right-force.net;
+
+        $("forceLeft").value=left.toFixed(2);
+
+    }
+
+    /*
+      احتكاك
+    */
+
+    let friction=0;
+
+    if($("frictionEnabled").value==="yes"){
+
+        const mu=
+            parseFloat($("frictionCoefficient").value)||0;
+
+        friction=mu*mass*9.81;
+
+        /*
+          الاحتكاك يعاكس اتجاه الحركة.
+          في بداية التجربة نعتبر الحركة نحو اليمين
+          إذا كانت القوة المحصلة موجبة.
+        */
+
+        if(force.net>0){
+            force.net-=friction;
+        }else if(force.net<0){
+            force.net+=friction;
+        }
+
+        force.friction=friction;
+
+        force.acceleration=force.net/mass;
+
+    }else{
+
+        force.friction=0;
+
+    }
+
+    force.mass=mass;
+    force.right=right;
+    force.left=left;
+
+    force.velocity=0;
+    force.position=0;
+    force.t=0;
+    force.running=true;
+
+    updateForceResult();
+    drawForce();
+}
+
+
+function updateForceResult(){
+
+    const unknown=$("forceUnknown").value;
+
+    let text="";
+    let formula="";
+
+    if(unknown==="acceleration"){
+
+        text=
+            formatNumber(force.acceleration)+" m/s²";
+
+        formula=
+            `ΣF = ${force.right} − ${force.left} = ${force.net.toFixed(2)} N
+             | a = ΣF / m = ${force.net.toFixed(2)} / ${force.mass} = ${force.acceleration.toFixed(2)} m/s²`;
+
+    }
+
+    else if(unknown==="netForce"){
+
+        text=
+            formatNumber(force.net)+" N";
+
+        formula=
+            `ΣF = ma = ${force.mass} × ${force.acceleration} = ${force.net.toFixed(2)} N`;
+
+    }
+
+    else if(unknown==="mass"){
+
+        text=
+            formatNumber(force.mass)+" kg";
+
+        formula=
+            `m = ΣF / a = ${force.net.toFixed(2)} / ${force.acceleration.toFixed(2)} = ${force.mass.toFixed(2)} kg`;
+
+    }
+
+    else{
+
+        text=
+            unknown==="rightForce"
+            ? formatNumber(force.right)+" N"
+            : formatNumber(force.left)+" N";
+
+        formula=
+            `ΣF = ma = ${force.mass} × ${force.acceleration}
+             = ${force.net.toFixed(2)} N`;
+
+    }
+
+    $("forceResult").textContent=text;
+    $("forceFormula").textContent=formula;
+
+    $("liveNetForce").textContent=
+        formatNumber(force.net)+" N";
+
+    $("liveForceAcceleration").textContent=
+        formatNumber(force.acceleration)+" m/s²";
+
+    $("liveForceVelocity").textContent=
+        formatNumber(force.velocity)+" m/s";
+
+    $("liveWeight").textContent=
+        formatNumber(force.mass*9.81)+" N";
+
+    $("forceRightLive").textContent=
+        formatNumber(force.right)+" N";
+
+    $("forceLeftLive").textContent=
+        formatNumber(force.left)+" N";
+}
+
+
+function toggleForce(){
+
+    force.running=!force.running;
+}
+
+
+function resetForce(){
+
+    force.running=false;
+    force.t=0;
+    force.velocity=0;
+    force.position=0;
+
+    drawForce();
+}
+
+
+function drawForce(){
+
+    const canvas=$("forceCanvas");
+    const ctx=canvas.getContext("2d");
+
+    const w=canvas.width;
+    const h=canvas.height;
+
+    ctx.clearRect(0,0,w,h);
+
+    ctx.fillStyle="#0b0612";
+    ctx.fillRect(0,0,w,h);
+
+    /*
+      Grid
+    */
+
+    ctx.strokeStyle="rgba(255,255,255,.06)";
+
+    for(let x=0;x<w;x+=45){
+
+        ctx.beginPath();
+        ctx.moveTo(x,0);
+        ctx.lineTo(x,h);
+        ctx.stroke();
+
+    }
+
+    for(let y=0;y<h;y+=45){
+
+        ctx.beginPath();
+        ctx.moveTo(0,y);
+        ctx.lineTo(w,y);
+        ctx.stroke();
+
+    }
+
+    const ground=h*.68;
+
+    ctx.strokeStyle="rgba(192,132,252,.35)";
+    ctx.lineWidth=4;
+
+    ctx.beginPath();
+    ctx.moveTo(70,ground);
+    ctx.lineTo(w-70,ground);
+    ctx.stroke();
+
+    /*
+      Position of cart
+    */
+
+    const cartX=
+        w*.5+
+        clamp(force.position*25,-250,250);
+
+    const cartY=ground-70;
+
+    ctx.shadowBlur=25;
+    ctx.shadowColor="rgba(155,92,255,.5)";
+
+    ctx.fillStyle="#7c3aed";
+
+    roundRect(
+        ctx,
+        cartX-55,
+        cartY,
+        110,
+        55,
+        13
+    );
+
+    ctx.shadowBlur=0;
+
+    /*
+      wheels
+    */
+
+    ctx.fillStyle="#d9cae6";
+
+    ctx.beginPath();
+    ctx.arc(cartX-30,ground-8,10,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(cartX+30,ground-8,10,0,Math.PI*2);
+    ctx.fill();
+
+
+    /*
+      Force arrows
+    */
+
+    const scale=.9;
+
+    drawArrow(
+        ctx,
+        cartX+55,
+        cartY+25,
+        cartX+55+force.right*scale,
+        cartY+25,
+        "#65e6a5",
+        5
+    );
+
+    drawArrow(
+        ctx,
+        cartX-55,
+        cartY+25,
+        cartX-55-force.left*scale,
+        cartY+25,
+        "#ff7373",
+        5
+    );
+
+
+    ctx.fillStyle="#65e6a5";
+    ctx.font="bold 15px Arial";
+    ctx.textAlign="left";
+
+    ctx.fillText(
+        "→ "+force.right.toFixed(1)+" N",
+        cartX+70,
+        cartY+12
+    );
+
+    ctx.fillStyle="#ff7373";
+    ctx.textAlign="right";
+
+    ctx.fillText(
+        "← "+force.left.toFixed(1)+" N",
+        cartX-70,
+        cartY+12
+    );
+
+
+    /*
+      Net force
+    */
+
+    const netScale=.9;
+
+    if(Math.abs(force.net)>0.1){
+
+        const sign=Math.sign(force.net);
+
+        drawArrow(
+            ctx,
+            cartX,
+            cartY-35,
+            cartX+sign*Math.min(Math.abs(force.net)*netScale,170),
+            cartY-35,
+            "#c084fc",
+            4
+        );
+
+    }
+
+    ctx.fillStyle="#c084fc";
+    ctx.textAlign="center";
+
+    ctx.fillText(
+        "ΣF = "+force.net.toFixed(2)+" N",
+        cartX,
+        cartY-55
+    );
+
+
+    /*
+      Friction
+    */
+
+    if(force.friction>0){
+
+        drawArrow(
+            ctx,
+            cartX,
+            ground+25,
+            cartX-force.friction*1.5,
+            ground+25,
+            "#ffbd69",
+            4
+        );
+
+        ctx.fillStyle="#ffbd69";
+
+        ctx.fillText(
+            "احتكاك "+force.friction.toFixed(1)+" N",
+            cartX,
+            ground+48
+        );
+
+    }
+
+
+    /*
+      Information
+    */
+
+    ctx.fillStyle="#b9a9c9";
+    ctx.textAlign="right";
+    ctx.font="14px Arial";
+
+    ctx.fillText(
+        "قانون نيوتن الثاني",
+        w-40,
+        35
+    );
+
+    ctx.fillStyle="#fff";
+    ctx.font="bold 18px Arial";
+
+    ctx.fillText(
+        "ΣF = ma",
+        w-40,
+        62
+    );
+
+
+    updateForceResult();
+}
+
+
+function updateForcePhysics(dt){
+
+    if(!force.running) return;
+
+    force.t+=dt;
+
+    force.velocity+=force.acceleration*dt;
+
+    force.position+=force.velocity*dt;
+
+    /*
+      نحد الحركة حتى لا تختفي العربة
+    */
+
+    if(Math.abs(force.position)>12){
+
+        force.running=false;
+
+    }
+}
+
+
+/* =====================================================
+   LAB 3 - ROTATION
+===================================================== */
+
+const rotation={
+    running:false,
+    torque:100,
+    alpha:10,
+    omega:0,
+    angle:0,
+    force:50,
+    radius:2,
+    theta:90,
+    inertia:10,
+    direction:1
+};
+
+
+function calculateTorque(){
+
+    const F=parseFloat($("torqueForce").value)||0;
+    const r=parseFloat($("torqueRadius").value)||0;
+    const deg=parseFloat($("torqueAngle").value)||0;
+    const I=parseFloat($("momentInertia").value)||1;
+
+    const direction=
+        $("torqueDirection").value==="ccw"
+        ? 1
+        : -1;
+
+    const radians=deg*Math.PI/180;
+
+    const torque=
+        F*r*Math.sin(radians);
+
+    const signedTorque=
+        torque*direction;
+
+    const alpha=
+        signedTorque/I;
+
+    rotation.force=F;
+    rotation.radius=r;
+    rotation.theta=deg;
+    rotation.inertia=I;
+    rotation.torque=signedTorque;
+    rotation.alpha=alpha;
+    rotation.direction=direction;
+    rotation.omega=0;
+    rotation.angle=0;
+    rotation.running=true;
+
+    $("torqueResult").textContent=
+        Math.abs(torque).toFixed(2)+" N·m";
+
+    $("torqueFormula").textContent=
+        `τ = Fr sin(θ) = ${F} × ${r} × sin(${deg}°) = ${torque.toFixed(2)} N·m`;
+
+    updateRotationUI();
+    drawRotation();
+}
+
+
+function toggleRotation(){
+
+    rotation.running=!rotation.running;
+}
+
+
+function resetRotation(){
+
+    rotation.running=false;
+    rotation.omega=0;
+    rotation.angle=0;
+
+    drawRotation();
+}
+
+
+function updateRotationPhysics(dt){
+
+    if(!rotation.running) return;
+
+    rotation.omega+=rotation.alpha*dt;
+
+    rotation.angle+=rotation.omega*dt;
+
+    /*
+      نحافظ على زاوية معقولة للعرض
+    */
+
+    if(Math.abs(rotation.angle)>Math.PI*8){
+
+        rotation.angle=
+            rotation.angle%(Math.PI*2);
+
+    }
+}
+
+
+function updateRotationUI(){
+
+    $("liveTorque").textContent=
+        Math.abs(rotation.torque).toFixed(2)+" N·m";
+
+    $("liveAlpha").textContent=
+        rotation.alpha.toFixed(2)+" rad/s²";
+
+    $("liveOmega").textContent=
+        rotation.omega.toFixed(2)+" rad/s";
+
+    $("liveTheta").textContent=
+        (rotation.angle*180/Math.PI).toFixed(2)+"°";
+
+
+    const status=
+        rotation.torque>0
+        ? "↺ عزم عكس عقارب الساعة"
+        : rotation.torque<0
+        ? "↻ عزم مع عقارب الساعة"
+        : "⚖️ لا يوجد عزم صافٍ";
+
+    $("rotationStatus").textContent=status;
+
+    $("rotationStatusText").textContent=
+        Math.abs(rotation.torque)<.0001
+        ? "لا يوجد ميل للدوران."
+        : "القوة تولد عزماً يدفع العارضة للدوران.";
+}
+
+
+function drawRotation(){
+
+    const canvas=$("rotationCanvas");
+    const ctx=canvas.getContext("2d");
+
+    const w=canvas.width;
+    const h=canvas.height;
+
+    ctx.clearRect(0,0,w,h);
+
+    ctx.fillStyle="#0b0612";
+    ctx.fillRect(0,0,w,h);
+
+
+    /*
+      Grid
+    */
+
+    ctx.strokeStyle="rgba(255,255,255,.06)";
+    ctx.lineWidth=1;
+
+    for(let x=0;x<w;x+=45){
+
+        ctx.beginPath();
+        ctx.moveTo(x,0);
+        ctx.lineTo(x,h);
+        ctx.stroke();
+
+    }
+
+    for(let y=0;y<h;y+=45){
+
+        ctx.beginPath();
+        ctx.moveTo(0,y);
+        ctx.lineTo(w,y);
+        ctx.stroke();
+
+    }
+
+
+    const cx=w*.5;
+    const cy=h*.58;
+
+    /*
+      محور الدوران
+    */
+
+    ctx.fillStyle="#c084fc";
+
+    ctx.beginPath();
+    ctx.arc(cx,cy,14,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.fillStyle="#fff";
+
+    ctx.beginPath();
+    ctx.arc(cx,cy,5,0,Math.PI*2);
+    ctx.fill();
+
+
+    /*
+      العارضة الدوارة
+    */
+
+    const barLength=300;
+
+    ctx.save();
+
+    ctx.translate(cx,cy);
+    ctx.rotate(rotation.angle);
+
+    ctx.shadowBlur=25;
+    ctx.shadowColor="rgba(155,92,255,.45)";
+
+    ctx.fillStyle="#6d28d9";
+
+    roundRect(
+        ctx,
+        -barLength,
+        -16,
+        barLength*2,
+        32,
+        10
+    );
+
+    ctx.shadowBlur=0;
+
+
+    /*
+      تدريج على العارضة
+    */
+
+    ctx.strokeStyle="rgba(255,255,255,.22)";
+    ctx.lineWidth=1;
+
+    for(let i=-3;i<=3;i++){
+
+        const x=i*90;
+
+        ctx.beginPath();
+        ctx.moveTo(x,-22);
+        ctx.lineTo(x,22);
+        ctx.stroke();
+
+    }
+
+
+    /*
+      نقطة تأثير القوة
+    */
+
+    const normalizedR=
+        clamp(rotation.radius/3,0,1);
+
+    const forceX=
+        normalizedR*barLength;
+
+    ctx.fillStyle="#fff";
+
+    ctx.beginPath();
+    ctx.arc(forceX,0,9,0,Math.PI*2);
+    ctx.fill();
+
+
+    /*
+      القوة بزاوية
+    */
+
+    const forceRad=
+        rotation.theta*Math.PI/180;
+
+    const arrowLength=
+        clamp(rotation.force*1.5,40,150);
+
+    const endX=
+        forceX+
+        Math.cos(-forceRad)*arrowLength;
+
+    const endY=
+        Math.sin(-forceRad)*arrowLength;
+
+    drawArrow(
+        ctx,
+        forceX,
+        0,
+        endX,
+        endY,
+        "#65e6a5",
+        5
+    );
+
+
+    ctx.fillStyle="#65e6a5";
+    ctx.font="bold 15px Arial";
+    ctx.textAlign="center";
+
+    ctx.fillText(
+        "F = "+rotation.force.toFixed(1)+" N",
+        endX,
+        endY-12
+    );
+
+
+    /*
+      ذراع القوة
+    */
+
+    ctx.strokeStyle="#ffbd69";
+    ctx.lineWidth=3;
+    ctx.setLineDash([7,5]);
+
+    ctx.beginPath();
+    ctx.moveTo(0,35);
+    ctx.lineTo(forceX,35);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    ctx.fillStyle="#ffbd69";
+
+    ctx.fillText(
+        "r = "+rotation.radius.toFixed(2)+" m",
+        forceX/2,
+        58
+    );
+
+    ctx.restore();
+
+
+    /*
+      سهم الدوران
+    */
+
+    if(Math.abs(rotation.torque)>0.01){
+
+        const start=rotation.direction>0
+            ? -0.3
+            : 0.3;
+
+        ctx.strokeStyle="#c084fc";
+        ctx.lineWidth=4;
+
+        ctx.beginPath();
+
+        if(rotation.direction>0){
+
+            ctx.arc(
+                cx,
+                cy,
+                90,
+                Math.PI*.15,
+                Math.PI*1.45
+            );
+
+        }else{
+
+            ctx.arc(
+                cx,
+                cy,
+                90,
+                Math.PI*1.55,
+                Math.PI*.15
+            );
+
+        }
+
+        ctx.stroke();
+
+    }
+
+
+    /*
+      المعلومات
+    */
+
+    ctx.fillStyle="#b9a9c9";
+    ctx.textAlign="right";
+    ctx.font="14px Arial";
+
+    ctx.fillText(
+        "τ = Fr sin(θ)",
+        w-40,
+        35
+    );
+
+    ctx.fillStyle="#fff";
+    ctx.font="bold 18px Arial";
+
+    ctx.fillText(
+        Math.abs(rotation.torque).toFixed(2)+" N·m",
+        w-40,
+        62
+    );
+
+
+    updateRotationUI();
+}
+
+
+/* =====================================================
+   QUIZ
+===================================================== */
+
+function checkQuiz(correct){
+
+    const result=$("quizResult");
+
+    if(correct){
+
+        result.innerHTML=
+            "🟢 صحيح! محصلة القوى = 50 − 20 = <strong>30 N</strong> إلى اليمين.";
+
+    }else{
+
+        result.innerHTML=
+            "🔴 حاول مرة أخرى. تذكّر أن القوى المتعاكسة الاتجاه تُطرح، وليست تُجمع.";
+
+    }
+}
+
+
+/* =====================================================
+   MAIN ANIMATION LOOP
+===================================================== */
+
+function animationLoop(now){
+
+    const dt=
+        Math.min(
+            (now-motionLast)/1000,
+            .05
+        );
+
+    motionLast=now;
+
+    updateMotionPhysics(dt);
+    updateForcePhysics(dt);
+    updateRotationPhysics(dt);
+
+    /*
+      إعادة الرسم المستمرة
+    */
+
+    drawMotion();
+    drawForce();
+    drawRotation();
+
+    requestAnimationFrame(animationLoop);
+}
+
+requestAnimationFrame(animationLoop);
+
+
+/* =====================================================
+   INITIAL STATE
+===================================================== */
+
+calculateMotion();
+calculateForce();
+calculateTorque();
+
+</script>
+
+</body>
+</html>
